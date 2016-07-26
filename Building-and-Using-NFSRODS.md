@@ -104,12 +104,8 @@ Now that we already configured those two files, we are ready to run NFSRODS. Run
 
 ***
 
-***
-
 To test, the user may login into a client machine and mount the public collection with the following command (according to our configuration above):  
 
 `sudo mount.nfs nfsrodshost:/home/mike/public /mnt/`   
 
 With the command above, the client mounts the public collection into the /mnt/ directory. 
-
-.
