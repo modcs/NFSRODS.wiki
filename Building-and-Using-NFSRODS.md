@@ -62,9 +62,54 @@ Now the user **must** run the following commands inside the _root project's dire
 
 ### Now, before running the executable "NFSRODS", the user must configure two files:    
 
-The first file sets the Zone name and sets if the clients will or not be able to mount their private collections. The file must be saved inside the home user's folder and the name must be ".nfsrods-config.json", example:   
+The first file sets the Zone name and sets if the clients will or not be able to mount their private collections. The file must be saved inside the home user's folder and the name must be ".nfsrods-config.json", example of the path and the file content:     
+
 
 _/home/mike/.nfsrods-config.json_   
 
 
 
+**File content:**
+
+
+_{_  
+
+   _"irods_zone": "tempZone",_  
+
+   _"use_private_collection": false_  
+
+_}_
+
+
+### Now the user must setup the /etc/exports file.   
+
+In the exports file, the user will add the paths to be exported. If any of the paths contains the substring "public", then the NFSRODS will automatically map that specific path to the iRODS public collection. Otherwise, if in the previous configuration file (.nfsrods-config.json) the user set the "use_private_collection":true, then the NFSRODS will map the path to the respective private collection. But if the "use_private_collection" was set to false, then all paths in the exports file will be mapped to the public collection.   
+
+
+Example /etc/exports :   
+
+
+_/home/mike/server 192.168.56.0/255.255.255.0(rw)_
+
+_/home/mike/public 192.168.56.0/255.255.255.0(rw)_   
+
+
+In this example, the first path will be mapped to private collections; the second path will be mapped to the iRODS public collection (because it contains the substring "public" ).   
+
+Now that we already configured those two files, we are ready to run NFSRODS. Run the executable:  
+
+`./NFSRODS`   
+
+
+
+***
+
+***
+
+To test, the user may login into a client machine and mount the public collection with the following command (according to our configuration above):  
+
+`sudo mount.nfs nfsrodshost:/home/mike/public /mnt/`   
+
+With the command above, the client mounts the public collection into the /mnt/ directory. 
+
+.
