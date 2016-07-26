@@ -108,4 +108,8 @@ To test, the user may login into a client machine and mount the public collectio
 
 `sudo mount.nfs nfsrodshost:/home/mike/public /mnt/`   
 
-With the command above, the client mounts the public collection into the /mnt/ directory. 
+With the command above, the client mounts the public collection into the /mnt/ directory.   
+
+***
+
+[Appendix](https://github.com/modcs/NFSRODS/wiki/Appendix)
